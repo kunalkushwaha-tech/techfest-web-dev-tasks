@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBORG // NEXUS-9</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root{
+    --neon-cyan:#00fff2;
+    --neon-purple:#b537f2;
+    --neon-blue:#3b82f6;
+    --dark-bg:#05050a;
+  }
+
+  body{
+    background: radial-gradient(ellipse at center, #0d0d1a 0%, #05050a 70%);
+    color:#fff;
+    font-family:'Courier New', monospace;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* Animated grid background */
+  .grid-bg{
+    position:fixed;
+    top:0; left:0; width:100%; height:100%;
+    background-image:
+      linear-gradient(rgba(181,55,242,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,242,0.15) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation: gridMove 8s linear infinite;
+    z-index:0;
+  }
+  @keyframes gridMove{
+    0%{ background-position: 0 0; }
+    100%{ background-position: 40px 40px; }
+  }
+
+  nav{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 48px;
+    border-bottom:1px solid rgba(0,255,242,0.3);
+  }
+  .logo{
+    font-size:1.4rem;
+    font-weight:bold;
+    letter-spacing:3px;
+    color:var(--neon-cyan);
+    text-shadow:0 0 10px var(--neon-cyan);
+  }
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:32px;
+  }
+  nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:0.9rem;
+    letter-spacing:1px;
+    transition:color 0.3s;
+  }
+  nav a:hover{ color:var(--neon-purple); text-shadow:0 0 8px var(--neon-purple); }
+
+  .hero{
+    position:relative;
+    z-index:2;
+    min-height:85vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+  }
+
+  .tag{
+    color:var(--neon-purple);
+    letter-spacing:4px;
+    font-size:0.85rem;
+    margin-bottom:16px;
+    opacity:0.8;
+  }
+
+  .glitch{
+    font-size:clamp(2.5rem, 8vw, 6rem);
+    font-weight:900;
+    letter-spacing:4px;
+    position:relative;
+    color:#fff;
+    text-shadow:
+      0 0 10px var(--neon-cyan),
+      0 0 20px var(--neon-cyan),
+      0 0 40px var(--neon-blue);
+  }
+  .glitch span{
+    position:absolute;
+    top:0; left:0; width:100%;
+    overflow:hidden;
+  }
+  .glitch span:first-child{
+    left:2px;
+    text-shadow:-2px 0 var(--neon-purple);
+    animation: glitchTop 2.5s infinite linear alternate-reverse;
+  }
+  .glitch span:last-child{
+    left:-2px;
+    text-shadow:-2px 0 var(--neon-cyan), 2px 2px var(--neon-blue);
+    animation: glitchBot 3s infinite linear alternate-reverse;
+  }
+  @keyframes glitchTop{
+    0%{ clip-path: inset(0 0 85% 0); }
+    20%{ clip-path: inset(10% 0 60% 0); }
+    40%{ clip-path: inset(50% 0 20% 0); }
+    60%{ clip-path: inset(20% 0 70% 0); }
+    80%{ clip-path: inset(70% 0 5% 0); }
+    100%{ clip-path: inset(40% 0 40% 0); }
+  }
+  @keyframes glitchBot{
+    0%{ clip-path: inset(60% 0 5% 0); }
+    20%{ clip-path: inset(10% 0 80% 0); }
+    40%{ clip-path: inset(80% 0 3% 0); }
+    60%{ clip-path: inset(30% 0 50% 0); }
+    80%{ clip-path: inset(5% 0 80% 0); }
+    100%{ clip-path: inset(50% 0 30% 0); }
+  }
+
+  .subtitle{
+    margin-top:24px;
+    max-width:600px;
+    color:#9aa0b4;
+    font-size:1rem;
+    line-height:1.6;
+  }
+
+  .cta-group{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .btn{
+    padding:14px 34px;
+    border-radius:4px;
+    font-family:inherit;
+    font-size:0.95rem;
+    letter-spacing:2px;
+    cursor:pointer;
+    border:none;
+    text-transform:uppercase;
+    transition:transform 0.25s, box-shadow 0.25s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+    color:#001018;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(0,255,242,0.5);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--neon-purple);
+    border:1px solid var(--neon-purple);
+    box-shadow:0 0 12px rgba(181,55,242,0.3);
+  }
+  .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 30px rgba(0,255,242,0.8);
+  }
+
+  .core{
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    margin:60px 0;
+  }
+  .core-ring{
+    width:180px; height:180px;
+    border-radius:50%;
+    border:2px solid var(--neon-cyan);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 40px rgba(0,255,242,0.4), inset 0 0 30px rgba(0,255,242,0.2);
+    animation: pulseCore 2.5s ease-in-out infinite;
+  }
+  .core-ring::before{
+    content:'';
+    position:absolute;
+    width:230px; height:230px;
+    border-radius:50%;
+    border:1px dashed var(--neon-purple);
+    animation: spin 10s linear infinite;
+  }
+  .core-eye{
+    width:60px; height:60px;
+    border-radius:50%;
+    background:radial-gradient(circle, #fff 0%, var(--neon-cyan) 40%, transparent 70%);
+    box-shadow:0 0 40px var(--neon-cyan);
+  }
+  @keyframes pulseCore{
+    0%,100%{ box-shadow:0 0 40px rgba(0,255,242,0.4), inset 0 0 30px rgba(0,255,242,0.2); }
+    50%{ box-shadow:0 0 70px rgba(0,255,242,0.8), inset 0 0 50px rgba(0,255,242,0.4); }
+  }
+  @keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+
+  .features{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:24px;
+    padding:60px 48px 100px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(0,255,242,0.2);
+    border-radius:10px;
+    padding:28px 22px;
+    text-align:center;
+    transition:transform 0.3s, border-color 0.3s;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    border-color:var(--neon-purple);
+    box-shadow:0 10px 30px rgba(181,55,242,0.25);
+  }
+  .card-icon{
+    font-size:2rem;
+    margin-bottom:12px;
+    filter:drop-shadow(0 0 8px var(--neon-cyan));
+  }
+  .card h3{
+    color:var(--neon-cyan);
+    margin-bottom:10px;
+    font-size:1.05rem;
+    letter-spacing:1px;
+  }
+  .card p{
+    color:#9aa0b4;
+    font-size:0.88rem;
+    line-height:1.5;
+  }
+
+  footer{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:24px;
+    color:#666;
+    font-size:0.8rem;
+    border-top:1px solid rgba(181,55,242,0.2);
+  }
+
+  @media (max-width:600px){
+    nav ul{ display:none; }
+    nav{ padding:18px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="logo">NEXUS//9</div>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Specs</a></li>
+    <li><a href="#">Origin</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="tag">// SYSTEM ONLINE — UNIT ACTIVATED</div>
+  <h1 class="glitch" data-text="NEXUS-9">
+    NEXUS-9
+    <span aria-hidden="true">NEXUS-9</span>
+    <span aria-hidden="true">NEXUS-9</span>
+  </h1>
+  <p class="subtitle">
+    Next-generation cybernetic core built for speed, precision, and adaptive intelligence.
+    Engineered beyond human limits.
+  </p>
+  <div class="cta-group">
+    <button class="btn btn-primary">Activate Unit</button>
+    <button class="btn btn-outline">View Specs</button>
+  </div>
+
+  <div class="core">
+    <div class="core-ring">
+      <div class="core-eye"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <div class="card-icon">⚡</div>
+    <h3>NEURAL SPEED</h3>
+    <p>Processes data at 900 THz with zero latency drift across all subsystems.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🛰️</div>
+    <h3>REMOTE SYNC</h3>
+    <p>Connects to any network node instantly, sharing intelligence in real time.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔋</div>
+    <h3>INFINITE CORE</h3>
+    <p>Self-sustaining power core with adaptive energy regeneration protocols.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🧠</div>
+    <h3>ADAPTIVE AI</h3>
+    <p>Learns and evolves from every interaction, becoming smarter with each cycle.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 NEXUS SYSTEMS — CYBORG DIVISION // ALL UNITS MONITORED
+</footer>
+
+<script>
+  // subtle random glitch pulse on title every few seconds
+  const glitch = document.querySelector('.glitch');
+  setInterval(() => {
+    glitch.style.textShadow = `
+      0 0 ${10 + Math.random()*15}px var(--neon-cyan),
+      0 0 ${20 + Math.random()*15}px var(--neon-cyan),
+      0 0 40px var(--neon-blue)`;
+  }, 1200);
+
+  // button ripple-ish feedback
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.style.transform = 'scale(0.95)';
+      setTimeout(()=> btn.style.transform = '', 150);
+    });
+  });
+</script>
+
+</body>
+</html>
